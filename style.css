@@ -538,6 +538,14 @@ ul  { list-style: none; }
   padding: 3px 7px; border-radius: 2px;
 }
 .proj-tag--multi { background: var(--lime-dim); color: #1A7A35; }
+.proj-tag--ai {
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  background: rgba(57, 224, 90, 0.08);
+  color: #1A7A35;
+  border: 1px solid rgba(57, 224, 90, 0.35);
+  padding: 2px 6px; border-radius: 3px;
+}
 .proj-client {
   font-size: 9px; font-weight: 600;
   letter-spacing: 0.15em; text-transform: uppercase;
