@@ -312,6 +312,142 @@ projectItems.forEach(item => {
   });
 });
 
+// ---- Mobile Inline Players ----
+// Inject video players directly into each project's body for mobile screens.
+(function buildMobilePlayers() {
+  document.querySelectorAll('.project-item').forEach(item => {
+    const body = item.querySelector('.proj-body');
+    if (!body) return;
+
+    const videoId    = item.getAttribute('data-videoid')  || '';
+    const videoUrl   = item.getAttribute('data-videourl') || '';
+    const videosAttr = item.getAttribute('data-videos');
+    let videos = null;
+    if (videosAttr) { try { videos = JSON.parse(videosAttr); } catch(e) {} }
+
+    // UGC already has its own embedded iframes — skip
+    if (body.querySelector('.expand-videos')) return;
+    // No video at all — skip
+    if (!videoId && !videoUrl && !videos) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'mobile-player-wrap';
+
+    if (videos && videos.length > 1) {
+      // ---- Multi-video carousel ----
+      let activeIdx = 0;
+
+      const carousel = document.createElement('div');
+      carousel.className = 'mobile-carousel';
+
+      // Header: title + prev/next arrows
+      const header = document.createElement('div');
+      header.className = 'mobile-carousel-header';
+
+      const titleEl = document.createElement('span');
+      titleEl.className = 'mobile-carousel-title';
+
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'mobile-nav-btn prev';
+      prevBtn.innerHTML = '&#8592;';
+      prevBtn.setAttribute('aria-label', 'Previous video');
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'mobile-nav-btn next';
+      nextBtn.innerHTML = '&#8594;';
+      nextBtn.setAttribute('aria-label', 'Next video');
+
+      header.appendChild(prevBtn);
+      header.appendChild(titleEl);
+      header.appendChild(nextBtn);
+      carousel.appendChild(header);
+
+      // Build slides
+      const slides = videos.map((vid, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'mobile-slide' + (i === 0 ? ' active' : '');
+
+        if (vid.type === 'mp4') {
+          const v = document.createElement('video');
+          v.className = 'mobile-mp4-player';
+          v.setAttribute('controls', '');
+          v.setAttribute('playsinline', '');
+          v.setAttribute('preload', 'metadata');
+          const src = document.createElement('source');
+          const url = vid.url || '';
+          src.src  = url.includes('#t=') ? url : url + '#t=0.1';
+          src.type = 'video/mp4';
+          v.appendChild(src);
+          slide.appendChild(v);
+        } else {
+          const ytWrap = document.createElement('div');
+          ytWrap.className = 'mobile-yt-wrap';
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${vid.id}`;
+          iframe.setAttribute('frameborder', '0');
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          iframe.title = vid.title || '';
+          ytWrap.appendChild(iframe);
+          slide.appendChild(ytWrap);
+        }
+        carousel.appendChild(slide);
+        return { el: slide, vid };
+      });
+
+      function setMobileSlide(idx) {
+        activeIdx = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.el.classList.toggle('active', i === activeIdx));
+        const cur = slides[activeIdx].vid;
+        titleEl.textContent = `${activeIdx + 1} / ${slides.length}${cur.title ? ': ' + cur.title : ''}`;
+        // Pause inactive media
+        slides.forEach((s, i) => {
+          if (i !== activeIdx) {
+            const v = s.el.querySelector('video');
+            if (v) v.pause();
+            const ifr = s.el.querySelector('iframe');
+            if (ifr) { const src = ifr.src; ifr.src = ''; ifr.src = src; }
+          }
+        });
+      }
+
+      setMobileSlide(0);
+      prevBtn.addEventListener('click', e => { e.stopPropagation(); setMobileSlide(activeIdx - 1); });
+      nextBtn.addEventListener('click', e => { e.stopPropagation(); setMobileSlide(activeIdx + 1); });
+      wrap.appendChild(carousel);
+
+    } else if (videoUrl && (videoUrl.includes('.mp4') || videoUrl.includes('archive.org'))) {
+      // ---- Single MP4 ----
+      const v = document.createElement('video');
+      v.className = 'mobile-mp4-player';
+      v.setAttribute('controls', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('preload', 'metadata');
+      const src = document.createElement('source');
+      src.src  = videoUrl.includes('#t=') ? videoUrl : videoUrl + '#t=0.1';
+      src.type = 'video/mp4';
+      v.appendChild(src);
+      wrap.appendChild(v);
+
+    } else if (videoId) {
+      // ---- Single YouTube ----
+      const ytWrap = document.createElement('div');
+      ytWrap.className = 'mobile-yt-wrap';
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      ytWrap.appendChild(iframe);
+      wrap.appendChild(ytWrap);
+    }
+
+    body.appendChild(wrap);
+  });
+})();
+
 // Start with first career project thumbnail as default
 const _firstItem = document.querySelector('#list-career .project-item');
 if (_firstItem) {

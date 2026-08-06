@@ -549,7 +549,7 @@ ul  { list-style: none; }
   max-height: 0; overflow: hidden;
   transition: max-height 0.6s var(--ease);
 }
-.project-item.open .proj-body { max-height: 700px; }
+.project-item.open .proj-body { max-height: 1400px; }
 
 .proj-desc {
   font-size: 14px; line-height: 1.78;
@@ -754,11 +754,82 @@ ul  { list-style: none; }
 }
 .footer-copy { font-size: 12px; color: var(--off-white); opacity: 0.18; letter-spacing: 0.05em; }
 
+/* ---- Mobile Inline Player ---- */
+.mobile-player-wrap {
+  display: none;
+  margin-top: 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  width: 100%;
+}
+/* single YouTube – 16:9 */
+.mobile-yt-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  background: #000;
+}
+.mobile-yt-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+/* direct MP4 */
+.mobile-mp4-player {
+  width: 100%;
+  max-height: 60vw;
+  object-fit: contain;
+  background: #000;
+  display: block;
+}
+/* multi-video carousel on mobile */
+.mobile-carousel {
+  position: relative;
+  width: 100%;
+}
+.mobile-carousel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(85,51,255,0.08);
+  border-bottom: 1px solid rgba(85,51,255,0.18);
+}
+.mobile-carousel-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+  flex: 1;
+}
+.mobile-nav-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--purple);
+  background: rgba(11,6,24,0.9);
+  color: var(--lime);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.mobile-nav-btn:hover {
+  background: var(--purple);
+  color: #fff;
+}
+.mobile-slide { display: none; }
+.mobile-slide.active { display: block; }
+
 /* ---- Responsive ---- */
 @media (max-width: 1050px) {
   .work-inner { grid-template-columns: 1fr; }
   .work-preview-panel { display: none; }
   .work-list-panel { padding: 80px 32px; border-left: none; }
+  .mobile-player-wrap { display: block; }
 }
 @media (max-width: 900px) {
   .navbar { padding: 0 24px; }
