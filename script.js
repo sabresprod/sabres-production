@@ -48,13 +48,13 @@ const PROJECTS = [
   { id:'brigade', section:'career',
     en:{ client:'Dotan-Lidgi creative agency', title:'A Pillar of Fire Before the Camp', hook:'Language editing for the 215th Artillery Brigade\u2019s commemorative book.',
       desc:'A 111-page commemorative book telling the story of the IDF\u2019s 215th Artillery Brigade, from Israel\u2019s early wars to the battles of October 7. The book was designed by the Dotan-Lidgi studio. I did the language editing and proofreading of the entire text, every chapter, caption and testimony, so the soldiers\u2019 stories read clearly and carry the weight they deserve.',
-      tags:['Language editing','Proofreading','Hebrew','Book'], labels:['Cover','Spread 1','Spread 2'],
-      notes:Array(3).fill('Book design: Dotan-Lidgi studio. Language editing and proofreading: Tzabar Atlan.') },
+      tags:['Language editing','Proofreading','Hebrew','Book'], labels:Array(11).fill(''),
+      notes:Array(11).fill('Book design: Dotan-Lidgi studio. Language editing and proofreading: Tzabar Atlan.') },
     he:{ client:'סוכנות הקריאייטיב דותן־לידג׳י', title:'עמוד האש לפני המחנה', hook:'עריכה לשונית והגהה לספר ההנצחה של חטיבת התותחנים 215.',
       desc:'ספר הנצחה בן 111 עמודים שמספר את סיפורה של חטיבת התותחנים 215, ממלחמות ישראל הראשונות ועד הקרבות של 7 באוקטובר. את הספר עיצב סטודיו דותן־לידג׳י. אני ערכתי לשונית והגהתי את כל הטקסט, כל פרק, כל כיתוב וכל עדות, כדי שסיפורי הלוחמים ייקראו בבהירות ובכובד שמגיע להם.',
-      tags:['עריכה לשונית','הגהה','עברית','ספר'], labels:['הכריכה','כפולה 1','כפולה 2'],
-      notes:Array(3).fill('עיצוב הספר: סטודיו דותן־לידג׳י. עריכה לשונית והגהה: צבר אטלן.') },
-    videos:[{ key:'brigade-1', shape:'b', img:true }, { key:'brigade-2', shape:'b', img:true }, { key:'brigade-3', shape:'b', img:true }] },
+      tags:['עריכה לשונית','הגהה','עברית','ספר'], labels:Array(11).fill(''),
+      notes:Array(11).fill('עיצוב הספר: סטודיו דותן־לידג׳י. עריכה לשונית והגהה: צבר אטלן.') },
+    videos:[{ key:'brigade-1', shape:'b', img:true }, ...['006','009','019','023','030','031','034','050','083','101'].map(n => ({ key:'b215-' + n, shape:'b', img:true, flat:true }))] },
   { id:'catan', section:'outlet',
     en:{ title:'CATAN: Ruin Years of Friendship in One Hour', hook:'An epic trailer for the board game that ends friendships.',
       desc:'As a devoted player I kept noticing the same thing: Catan turns best friends into sworn enemies. So I made a trailer that opens as a grand, cinematic saga of empires and harbours, then cuts straight to the table-flipping reality of game night. AI-made scenes, dubbing, and a punchline every player recognises.',
@@ -192,18 +192,11 @@ function showNextUp(p, i) {
   box.querySelector('.nu-cancel').onclick = () => { clearCountdown(); box.remove(); };
   countdown = setInterval(() => { if (--left <= 0) go(); }, 1000);
 }
-function showVideo(p, i) {
-  clearCountdown(); cur = { p, i };
+function showVideo(p, i, dir) {
+  clearCountdown(); const prevIdx = cur && cur.p === p ? cur.prev : undefined; cur = { p, i, prev: prevIdx };
   const v = p.videos[i];
   if (v.img) {
-    const n = p.videos.length;
-    vMedia.innerHTML = `<div class="book"><img src="${imgSrc(v.key)}" alt="${esc(P(p, 'title'))}: ${esc(P(p, 'labels')[i])}">
-      <button type="button" class="bk bk-prev" aria-label="Previous">\u2039</button><button type="button" class="bk bk-next" aria-label="Next">\u203A</button>
-      <span class="bk-count" dir="ltr">${i + 1} / ${n}</span></div>`;
-    const go = d => showVideo(p, (i + d + n) % n);
-    vMedia.querySelector('.bk-prev').onclick = () => go(-1);
-    vMedia.querySelector('.bk-next').onclick = () => go(1);
-    vMedia.querySelector('img').onclick = () => go(1);
+    bookView(p, i, dir);
   } else if (v.key) {
     vMedia.innerHTML = `<video class="${v.shape !== 'h' ? 'vert' : ''}" src="${fullSrc(v.key)}" poster="${posterSrc(v.key)}" controls autoplay playsinline></video>`;
     const el = vMedia.querySelector('video');
@@ -215,6 +208,54 @@ function showVideo(p, i) {
   const notes = P(p, 'notes'), note = document.getElementById('vNote');
   note.hidden = !(notes && notes[i]); note.textContent = notes && notes[i] || '';
 }
+/* book: the pages turn like a real Hebrew book (left page flips over to the right) */
+let turning = false;
+function bookView(p, i, dir) {
+  const n = p.videos.length, v = p.videos[i], src = imgSrc(v.key);
+  let stage = vMedia.querySelector('.bk-stage');
+  if (!stage) {
+    vMedia.innerHTML = `<div class="book"><div class="bk-stage"><img class="bk-img" src="${src}" alt=""></div>
+      <button type="button" class="bk bk-prev" aria-label="Previous page">\u203A</button><button type="button" class="bk bk-next" aria-label="Next page">\u2039</button>
+      <span class="bk-count" dir="ltr"></span></div>`;
+    stage = vMedia.querySelector('.bk-stage');
+    const go = d => { if (turning || !cur) return; const nn = cur.p.videos.length; const to = (cur.i + d + nn) % nn; cur.prev = cur.i; showVideo(cur.p, to, d); };
+    vMedia.querySelector('.bk-prev').onclick = () => go(-1);
+    vMedia.querySelector('.bk-next').onclick = () => go(1);
+    stage.onclick = () => go(1);
+  } else {
+    const from = cur.prev, A = from != null ? p.videos[from] : null, img = stage.querySelector('.bk-img');
+    const pre = new Image(); pre.src = src;
+    const swap = () => { img.src = src; };
+    if (A && A.flat && v.flat && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      turning = true;
+      pre.decode().catch(() => {}).then(() => turnPage(stage, imgSrc(A.key), src, dir || 1, () => { swap(); turning = false; }));
+    } else {
+      img.style.opacity = 0;
+      pre.decode().catch(() => {}).then(() => { swap(); img.style.opacity = 1; });
+    }
+  }
+  vMedia.querySelector('.bk-count').textContent = `${i + 1} / ${n}`;
+  stage.querySelector('.bk-img').alt = P(p, 'title');
+  [1, 2].forEach(k => { const nx = p.videos[(i + k) % n]; if (nx) new Image().src = imgSrc(nx.key); });
+}
+function turnPage(stage, A, B, dir, done) {
+  const fwd = dir > 0;
+  const still = document.createElement('div');
+  still.className = 'bk-still ' + (fwd ? 'right' : 'left');
+  still.style.backgroundImage = `url("${A}")`;
+  const leaf = document.createElement('div');
+  leaf.className = 'bk-leaf ' + (fwd ? 'left' : 'right');
+  leaf.innerHTML = `<div class="bk-face front" style="background-image:url('${A}')"></div><div class="bk-face back" style="background-image:url('${B}')"></div>`;
+  const img = stage.querySelector('.bk-img');
+  img.src = B;
+  stage.append(still, leaf);
+  requestAnimationFrame(() => requestAnimationFrame(() => { leaf.style.transform = `rotateY(${fwd ? 180 : -180}deg)`; }));
+  let ended = false;
+  const end = () => { if (ended) return; ended = true; still.remove(); leaf.remove(); done(); };
+  leaf.addEventListener('transitionend', end, { once: true });
+  setTimeout(end, 1300);
+}
+
 function ytFallback(v, p, i) {
   vMedia.innerHTML = `<div class="v-fallback"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.yt)}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="${esc(P(p, 'labels')[i])}"></iframe><a href="https://youtu.be/${esc(v.yt)}">${esc(t('youtube'))}</a></div>`;
   const fr = vMedia.querySelector('iframe'), cu = document.getElementById('cursor');
@@ -228,7 +269,7 @@ function fillViewer(p) {
   document.getElementById('vDesc').textContent = P(p, 'desc');
   document.getElementById('vTags').innerHTML = P(p, 'tags').map(x => `<li>${esc(x)}</li>`).join('');
   const tabs = document.getElementById('vTabs');
-  tabs.innerHTML = p.videos.length > 1 ? P(p, 'labels').map((l, j) => `<button type="button" data-i="${j}">${esc(l)}</button>`).join('') : '';
+  tabs.innerHTML = p.videos.length > 1 && !p.videos[0].img ? P(p, 'labels').map((l, j) => `<button type="button" data-i="${j}">${esc(l)}</button>`).join('') : '';
   tabs.onclick = e => { const b = e.target.closest('button'); if (b) showVideo(p, +b.dataset.i); };
 }
 function openProject(id, i = 0, keepFocus) {
@@ -257,8 +298,8 @@ document.addEventListener('keydown', e => {
   if (viewer.hidden) return;
   if (e.key === 'Escape') closeViewer();
   if (cur && cur.p.videos[cur.i].img && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-    const n = cur.p.videos.length, d = (e.key === 'ArrowRight') !== (document.documentElement.dir === 'rtl') ? 1 : -1;
-    showVideo(cur.p, (cur.i + d + n) % n);
+    const btn = vMedia.querySelector((e.key === 'ArrowLeft') ? '.bk-next' : '.bk-prev');
+    btn && btn.click();
   }
 });
 document.getElementById('reelBtn').addEventListener('click', () => openProject('reel'));
