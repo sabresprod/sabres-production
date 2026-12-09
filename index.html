@@ -1,467 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sabres Production | Video Editor & AI Content Creator</title>
-  <meta name="description" content="Sabres Production — Making ideas come to life with high-end A.I generated content and cutting-edge editing." />
-  <link rel="icon" href="assets/logo_en.png" type="image/png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabres Production</title>
+<meta name="description" content="Sabres Production: video editing and AI-made content for brands, artists and families, by Tzabar Atlan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sabresproduction.com/">
+<meta property="og:title" content="Sabres Production">
+<meta property="og:description" content="Video editing and AI-made worlds for brands, artists and the people you love.">
+<meta property="og:image" content="https://sabresproduction.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sabresproduction.com/assets/og.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Custom Cursor -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-
-  <!-- Navbar -->
-  <nav class="navbar" id="navbar">
-    <a href="#hero" class="logo-flip" aria-label="Sabres Production">
-      <div class="logo-flip-inner">
-        <div class="logo-front"><img src="assets/logo_en.png" alt="Sabres Production" /></div>
-        <div class="logo-back"><img src="assets/logo_he.png" alt="סברס פרודקשן" /></div>
-      </div>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#work"     class="nav-link">Work</a></li>
-      <li><a href="#services" class="nav-link">Services</a></li>
-      <li><a href="#about"    class="nav-link">About</a></li>
-      <li><a href="#contact"  class="nav-link">Contact</a></li>
-    </ul>
-    <div class="nav-hamburger" id="navHamburger">
-      <span></span><span></span><span></span>
-    </div>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="#work"     class="mobile-link">Work</a></li>
-      <li><a href="#services" class="mobile-link">Services</a></li>
-      <li><a href="#about"    class="mobile-link">About</a></li>
-      <li><a href="#contact"  class="mobile-link">Contact</a></li>
-    </ul>
+<div class="intro" id="intro-ov" aria-hidden="true" hidden>
+  <div class="logo" id="iLogo">
+    <div class="disc" id="iDisc"></div>
+    <img class="text" id="iText" src="assets/logo-text.png" alt="">
+    <svg class="cactus" id="cactus" viewBox="0 0 86 90" aria-hidden="true">
+      <g stroke="#000" stroke-width="2.6" stroke-linecap="round">
+        <g id="ground"><line x1="13" y1="85" x2="18" y2="85"/><line x1="21" y1="85" x2="55" y2="85"/><line x1="58" y1="85" x2="63" y2="85"/></g>
+        <g class="pad" id="pTop"><ellipse cx="29.5" cy="18" rx="8" ry="9" transform="rotate(15 29.5 18)" fill="#00ff00"/><circle cx="27" cy="14" r="1.1" fill="#000" stroke="none"/></g>
+        <g class="pad" id="pLeft"><ellipse cx="17" cy="39" rx="12.5" ry="14" transform="rotate(-15 17 39)" fill="#00ff00"/><circle cx="19.5" cy="34.5" r="1.1" fill="#000" stroke="none"/><circle cx="16" cy="42" r="1.1" fill="#000" stroke="none"/></g>
+        <g class="fruit" id="f1"><ellipse cx="49" cy="21.6" rx="5.2" ry="6.4" transform="rotate(-10 49 21.6)" fill="#f45469"/></g>
+        <g class="fruit" id="f2"><ellipse cx="69" cy="29.6" rx="6" ry="6.4" transform="rotate(30 69 29.6)" fill="#f45469"/><circle cx="71" cy="29" r="1" fill="#000" stroke="none"/></g>
+        <g class="pad" id="pRight"><ellipse cx="53.6" cy="39" rx="9.6" ry="10" fill="#00ff00"/><circle cx="49" cy="41" r="1.1" fill="#000" stroke="none"/><circle cx="56" cy="38" r="1.1" fill="#000" stroke="none"/></g>
+        <g class="pad" id="pBase"><path d="M38 47c10 0 16.5 9 16.5 20 0 10-7 17.5-16.5 17.5S21.5 77 21.5 67C21.5 56 28 47 38 47z" fill="#00ff00"/><circle cx="29" cy="57.5" r="1.1" fill="#000" stroke="none"/><circle cx="42" cy="63" r="1.1" fill="#000" stroke="none"/><circle cx="34.5" cy="69" r="1.1" fill="#000" stroke="none"/></g>
+      </g>
+    </svg>
   </div>
+  <button type="button" class="intro-skip" id="iSkip" data-i18n="skipIntro">Skip intro</button>
+</div>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="hero">
-    <div class="hero-grain"></div>
-    <div class="hero-glow"></div>
-    <div class="hero-content">
-      <div class="hero-tag reveal-up">Video Editor &amp; AI Content Creator</div>
-      <h1 class="hero-title reveal-up delay-1">
-        <span class="hero-title-line spike-word" id="sabresSpikeWord" aria-label="SABRES">
-          <span class="spike-letter">S</span><span class="spike-letter">A</span><span class="spike-letter">B</span><span class="spike-letter">R</span><span class="spike-letter">E</span><span class="spike-letter">S</span>
-        </span>
-        <span class="hero-title-line accent-line">PRODUCTION</span>
-      </h1>
-      <p class="hero-sub reveal-up delay-2">Making ideas come to life with high‑end A.I generated content and cutting‑edge editing.</p>
-      <div class="hero-cta reveal-up delay-3">
-        <a href="#work"    class="btn btn-primary">See My Work</a>
-        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
-      </div>
-      <div class="hero-scroll-indicator reveal-up delay-3">
-        <span>Scroll</span>
-        <div class="scroll-line"></div>
-      </div>
-    </div>
-  </section>
+<header class="nav">
+  <a href="#top" class="nav-logo" aria-label="Sabres Production, back to top"><img src="assets/logo.png" alt="" width="44" height="44"></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#work" data-i18n="navWork">Work</a>
+    <a href="#about" data-i18n="navAbout">About</a>
+    <button type="button" class="lang" id="lang" aria-label="עברית">עב</button>
+    <a href="#contact" class="nav-cta" data-i18n="navCta">Start a project</a>
+  </nav>
+</header>
 
-  <!-- ===== ABOUT ===== -->
-  <section class="about" id="about">
-    <div class="about-inner">
-      <div class="about-left">
-        <div class="section-label dark-label">About</div>
-        <h2 class="section-title dark">Behind<br/>the Blade</h2>
-      </div>
-      <div class="about-right">
-        <p class="about-text">Making ideas come to life with high‑end A.I generated content and cutting‑edge editing. I specialize in transforming raw concepts into polished visual stories — whether it's a corporate campaign, a DJ's world tour, or something born purely from creative obsession.</p>
-        <p class="about-text">Working across social media, advertising, and live event promotion, I blend cinematic technique with the latest AI tools to produce content that doesn't just inform — it captivates.</p>
+<main id="top">
+  <!-- HERO: 3D floating screens (desktop) / swipe cards (mobile) -->
+  <section class="stage" id="stage" aria-label="Showreel of selected work">
+    <div class="stage-sticky">
+      <canvas id="gl" aria-hidden="true"></canvas>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SERVICES ===== -->
-  <section class="services" id="services">
-    <div class="services-grain"></div>
-    <div class="services-inner">
-      <div class="section-label light">What I Do</div>
-      <h2 class="section-title light">Services</h2>
-      <div class="services-grid">
-
-        <div class="service-card" id="service-ai">
-          <div class="service-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-              <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M13 20h14M20 13v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="20" cy="20" r="4" fill="currentColor" opacity="0.3"/>
-            </svg>
-          </div>
-          <h3 class="service-title">A.I Content Creation</h3>
-          <p class="service-desc">Harnessing cutting-edge AI tools to generate hyper-realistic visuals, custom B-roll, and immersive environments that push the boundaries of what's possible.</p>
-          <div class="service-line"></div>
-        </div>
-
-        <div class="service-card" id="service-edit">
-          <div class="service-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-              <rect x="6" y="10" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M16 20l6-4v8l-6-4z" fill="currentColor" opacity="0.6"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Video Editing</h3>
-          <p class="service-desc">From tight 15-second corporate spots to full cinematic wedding films — dynamic pacing, clean aesthetics, and a sharp visual message that lands from the first frame.</p>
-          <div class="service-line"></div>
-        </div>
-
-        <div class="service-card" id="service-dub">
-          <div class="service-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-              <path d="M20 8v24M14 13v14M8 17v6M26 13v14M32 17v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Dubbing</h3>
-          <p class="service-desc">Professional voice adaptation that preserves tone, timing, and emotion across languages — making your content truly borderless.</p>
-          <div class="service-line"></div>
-        </div>
-
-        <div class="service-card" id="service-story">
-          <div class="service-icon">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-              <path d="M8 12h24M8 18h18M8 24h20M8 30h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="32" cy="28" r="5" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M30.5 28l1 1 2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Storytelling</h3>
-          <p class="service-desc">Turning raw ideas into living, breathing narratives — crafting the emotional arc, visual flow, and cinematic tension that makes content unforgettable from the first second to the last.</p>
-          <div class="service-line"></div>
-        </div>
-
+      <div class="stage-intro" id="intro">
+        <h1 class="wordmark"><span class="wm-en">Sabres<br>Production</span><img class="wm-he" src="assets/wordmark-he.png" alt="סברס פרודקשן" width="900" height="383"></h1>
+        <p class="lede" data-i18n="lede">Video editing and AI-made worlds for brands, artists and the people you love.</p>
+        <button type="button" class="reel-btn" id="reelBtn"><span class="reel-ico" aria-hidden="true">▶</span><span data-i18n="reel">Watch the reel</span></button>
+        <p class="hint" id="hint" data-i18n="hint">Scroll to fly through the work. Click any screen to watch it.</p>
       </div>
 
-    </div>
-  </section>
+      <div class="now-playing" id="nowPlaying" aria-live="polite">
+        <span class="np-kind" id="npKind"></span>
+        <span class="np-title" id="npTitle"></span>
+        <span class="np-sub" id="npSub"></span>
+      </div>
 
-  <!-- ===== WORK ===== -->
-  <section class="work" id="work">
-    <div class="work-inner">
-
-      <!-- LEFT: Sticky preview panel -->
-      <div class="work-preview-panel">
-        <div class="preview-inner" id="previewInner">
-
-          <!-- Navigation arrows for multi-video projects -->
-          <button class="preview-nav-arrow prev" id="previewNavPrev" aria-label="Previous video">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button class="preview-nav-arrow next" id="previewNavNext" aria-label="Next video">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-          <div class="preview-video-label" id="previewVideoLabel"></div>
-
-          <!-- State 1: Default logo -->
-          <div class="preview-state preview-default" id="previewDefault">
-            <img src="assets/logo_en.png" alt="Sabres Production" class="preview-logo" />
-          </div>
-
-          <!-- State 2: Thumbnail -->
-          <div class="preview-state preview-thumb-wrap" id="previewThumbWrap">
-            <img src="" alt="Project preview" id="previewThumb" class="preview-thumb-img" />
-            <video id="previewThumbVideo" class="preview-thumb-img" muted playsinline preload="metadata" style="display:none; width:100%; height:100%; object-fit:contain; background:#000;">
-              <source id="previewThumbVideoSrc" src="" type="video/mp4" />
-            </video>
-            <div class="preview-overlay">
-              <button class="preview-play-btn" id="previewPlayBtn" aria-label="Play video">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <path d="M9 5l16 9-16 9V5z" fill="white"/>
-                </svg>
-              </button>
-            </div>
-            <div class="preview-multi-badge" id="previewMultiBadge">3 videos below &darr;</div>
-          </div>
-
-          <!-- State 3: Inline player -->
-          <div class="preview-state preview-player-wrap" id="previewPlayerWrap">
-            <iframe id="previewIframe" src="" frameborder="0"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen class="preview-iframe">
-            </iframe>
-            <video id="previewVideo" class="preview-video" controls playsinline style="display:none">
-              <source id="previewVideoSrc" src="" type="video/mp4" />
-            </video>
-            <button class="preview-back-btn" id="previewBackBtn">&#8592; Back</button>
-          </div>
-
+      <div class="timeline" id="timeline" hidden>
+        <span class="tc" id="tc">00:00:00:00</span>
+        <div class="track" id="track" role="slider" tabindex="0" aria-label="Scrub through the work" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="markers" id="markers"></div>
+          <div class="playhead" id="playhead"></div>
         </div>
       </div>
 
-      <!-- RIGHT: List panel -->
-      <div class="work-list-panel">
-        <div class="section-label dark-label">Portfolio</div>
-        <h2 class="section-title dark">Selected<br/>Work</h2>
-
-        <div class="work-tabs">
-          <button class="tab-btn active" data-tab="career" id="tab-career">Career</button>
-          <button class="tab-btn"        data-tab="hobby"  id="tab-hobby">Creative Outlet</button>
-        </div>
-
-        <!-- CAREER LIST -->
-        <div class="project-list" id="list-career">
-
-          <div class="project-item" id="proj-bayer"
-               data-thumb="https://img.youtube.com/vi/sDy2A3SgOQ0/hqdefault.jpg"
-               data-fallback="https://img.youtube.com/vi/sDy2A3SgOQ0/mqdefault.jpg"
-               data-videoid="sDy2A3SgOQ0"
-               data-multi="false">
-            <div class="proj-header">
-              <h3 class="proj-name">Bayer Going Green</h3>
-              <div class="proj-meta">
-                <span class="proj-client">Bayer</span>
-                <span class="proj-tag">A.I Content</span>
-                <span class="proj-tag">Video Editing</span>
-                <span class="proj-tag--ai">Kling 3.0</span>
-                <span class="proj-tag--ai">VEO3.1</span>
-              </div>
-            </div>
-            <div class="proj-body">
-              <p class="proj-desc">When Bayer decided to take a significant step toward a greener future by replacing its employee fleet with electric vehicles, it was clear the announcement had to be nothing short of impressive. The challenge: distill this major news into a tight 15-second window without losing any of the initiative's power and impact. The result is a concise piece that directly conveys the company's sense of progress — capturing attention from the very first moment.</p>
-            </div>
-          </div>
-
-          <div class="project-item project-item--multi" id="proj-sagi"
-               data-thumb="https://archive.org/download/3-ny.-sf.-tor./3%20%D7%99%D7%9E%D7%99%D7%9D%20%D7%A2%D7%9D%20%D7%A9%D7%92%D7%99%D7%90%20NY.SF.TOR..mp4#t=0.1"
-               data-fallback="https://img.youtube.com/vi/yiFBGXY513c/hqdefault.jpg"
-               data-videos='[{"type":"mp4","url":"https://archive.org/download/3-ny.-sf.-tor./3%20%D7%99%D7%9E%D7%99%D7%9D%20%D7%A2%D7%9D%20%D7%A9%D7%92%D7%99%D7%90%20NY.SF.TOR..mp4#t=0.1","title":"36 Hours Documentary (NY &middot; SF &middot; TOR)","thumb":"https://archive.org/download/3-ny.-sf.-tor./3%20%D7%99%D7%9E%D7%99%D7%9D%20%D7%A2%D7%9D%20%D7%A9%D7%92%D7%99%D7%90%20NY.SF.TOR..mp4#t=0.1","fallback":"https://img.youtube.com/vi/yiFBGXY513c/maxresdefault.jpg"},{"type":"youtube","id":"yiFBGXY513c","title":"Summer Tour Campaign","thumb":"https://img.youtube.com/vi/yiFBGXY513c/1.jpg","fallback":"https://img.youtube.com/vi/yiFBGXY513c/hqdefault.jpg"}]'>
-            <div class="proj-header">
-              <h3 class="proj-name">DJ SAGI KARIV — Summer Tour &amp; 36 Hours</h3>
-              <div class="proj-meta">
-                <span class="proj-client">DJ SAGI KARIV</span>
-                <span class="proj-tag proj-tag--multi">2 Videos</span>
-                <span class="proj-tag">Documentary</span>
-                <span class="proj-tag">A.I Content</span>
-                <span class="proj-tag">Video Editing</span>
-                <span class="proj-tag--ai">Kling 3.0</span>
-                <span class="proj-tag--ai">VEO3</span>
-              </div>
-            </div>
-            <div class="proj-body">
-              <p class="proj-desc">When world-renowned DJ Sagi Kariv embarked on his international tour across New York, San Francisco, and Toronto, we created an all-encompassing visual campaign. From high-energy AI-generated marketing promos to a raw, 36-hour behind-the-scenes documentary captured at full speed — translating the vibrant energy of his music into an unforgettable visual experience.</p>
-            </div>
-          </div>
-
-          <div class="project-item project-item--multi" id="proj-ugc"
-               data-thumb="https://img.youtube.com/vi/b5q24chUBaM/hqdefault.jpg"
-               data-fallback="https://img.youtube.com/vi/b5q24chUBaM/mqdefault.jpg"
-               data-videos='[{"type":"youtube","id":"b5q24chUBaM","title":"Fibermaxxing","thumb":"https://img.youtube.com/vi/b5q24chUBaM/hqdefault.jpg","fallback":"https://img.youtube.com/vi/b5q24chUBaM/mqdefault.jpg"},{"type":"youtube","id":"6dkvyPR4FhA","title":"Urolithin A","thumb":"https://img.youtube.com/vi/6dkvyPR4FhA/hqdefault.jpg","fallback":"https://img.youtube.com/vi/6dkvyPR4FhA/mqdefault.jpg"},{"type":"youtube","id":"xzPoXUn-elc","title":"Nasal Breathing","thumb":"https://img.youtube.com/vi/xzPoXUn-elc/hqdefault.jpg","fallback":"https://img.youtube.com/vi/xzPoXUn-elc/mqdefault.jpg"}]'
-               data-videoid="b5q24chUBaM"
-               data-multi="true">
-            <div class="proj-header">
-              <h3 class="proj-name">UGC — Health &amp; Lifestyle</h3>
-              <div class="proj-meta">
-                <span class="proj-tag proj-tag--multi">3 Videos</span>
-                <span class="proj-tag">A.I Content</span>
-                <span class="proj-tag">Video Editing</span>
-                <span class="proj-tag--ai">Kling 3.0</span>
-              </div>
-            </div>
-            <div class="proj-body">
-              <p class="proj-desc">Taking professional, scientific content and transforming it into captivating visual stories. Three distinct health topics — each with custom AI-generated B-roll tailored to its specific vibe. Clean, minimalist, and polished — making complex concepts feel human and accessible.</p>
-              <div class="expand-videos">
-                <div class="expand-vid">
-                  <div class="expand-yt-wrap">
-                    <iframe src="https://www.youtube-nocookie.com/embed/b5q24chUBaM" title="Fibermaxxing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                  </div>
-                  <span class="expand-vid-label">Fibermaxxing</span>
-                </div>
-                <div class="expand-vid">
-                  <div class="expand-yt-wrap">
-                    <iframe src="https://www.youtube-nocookie.com/embed/6dkvyPR4FhA" title="Urolithin A" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                  </div>
-                  <span class="expand-vid-label">Urolithin A</span>
-                </div>
-                <div class="expand-vid">
-                  <div class="expand-yt-wrap">
-                    <iframe src="https://www.youtube-nocookie.com/embed/xzPoXUn-elc" title="Nasal Breathing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                  </div>
-                  <span class="expand-vid-label">Nasal Breathing</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div><!-- /list-career -->
-
-        <!-- HOBBY LIST -->
-        <div class="project-list hidden" id="list-hobby">
-
-          <div class="project-item" id="proj-catan"
-               data-thumb="https://img.youtube.com/vi/HHc5nEeeFtQ/hqdefault.jpg"
-               data-fallback="https://img.youtube.com/vi/HHc5nEeeFtQ/mqdefault.jpg"
-               data-videoid="HHc5nEeeFtQ"
-               data-multi="false">
-            <div class="proj-header">
-              <h3 class="proj-name">CATAN</h3>
-              <div class="proj-meta">
-                <span class="proj-client">Personal Project</span>
-                <span class="proj-tag">A.I Content</span>
-                <span class="proj-tag">Video Editing</span>
-                <span class="proj-tag">Dubbing</span>
-                <span class="proj-tag--ai">VEO3</span>
-                <span class="proj-tag--ai">Kling 2.6</span>
-              </div>
-            </div>
-            <div class="proj-body">
-              <p class="proj-desc">As an avid player, I couldn't ignore the hilarious phenomenon of how Catan consistently turns close friends into fierce rivals. The goal: walk the fine line between an epic cinematic trailer and a witty commercial — capturing the grandiose feeling of building empires, then sharply cutting to the explosive, table-flipping reality. Tearing friendships apart since 1995.</p>
-            </div>
-          </div>
-
-          <div class="project-item" id="proj-wedding"
-               data-thumb="https://img.youtube.com/vi/tsT5o09XCTA/hqdefault.jpg"
-               data-fallback="https://img.youtube.com/vi/tsT5o09XCTA/mqdefault.jpg"
-               data-videoid="tsT5o09XCTA"
-               data-multi="false">
-            <div class="proj-header">
-              <h3 class="proj-name">Ron &amp; Ella — Wedding Video</h3>
-              <div class="proj-meta">
-                <span class="proj-client">Close Friends</span>
-                <span class="proj-tag">A.I Content</span>
-                <span class="proj-tag">Video Editing</span>
-                <span class="proj-tag--ai">Hedra Avatar 1</span>
-                <span class="proj-tag--ai">Kling 3.0</span>
-              </div>
-            </div>
-            <div class="proj-body">
-              <p class="proj-desc">When invited to my close friends' wedding, I wanted to break the ice with something that highlights the funny side of their relationship. Three specific questions, authentic candid answers, clever editing, and the power of AI — the result is unforgettable, upbeat, and genuinely hilarious.</p>
-            </div>
-          </div>
-
-          <div class="project-item" id="proj-cornichon"
-               data-thumb="https://img.youtube.com/vi/JQKZs5qGmZI/hqdefault.jpg"
-               data-fallback="https://img.youtube.com/vi/JQKZs5qGmZI/mqdefault.jpg"
-               data-videoid="JQKZs5qGmZI"
-               data-multi="false">
-            <div class="proj-header">
-              <h3 class="proj-name">Le Passion Pour Le Cornichon</h3>
-              <div class="proj-meta">
-                <span class="proj-client">Personal Project</span>
-                <span class="proj-tag">A.I Content</span>
-                <span class="proj-tag">Video Editing</span>
-                <span class="proj-tag--ai">VEO2</span>
-              </div>
-            </div>
-            <div class="proj-body">
-              <p class="proj-desc">A playful nod to my early days with AI — walking the fine line between absolute luxury and complete absurdity. Ultra-realistic frames build anticipation like a high-end French perfume campaign, then abruptly reveal a completely ridiculous product. Proving you can achieve top-tier visuals without taking things too seriously.</p>
-            </div>
-          </div>
-
-        </div><!-- /list-hobby -->
-      </div><!-- /work-list-panel -->
-    </div><!-- /work-inner -->
-  </section>
-
-  <!-- ===== MARQUEE CATEGORIES ===== -->
-  <section class="marquee-section" id="marquee-section" aria-label="Explore my work">
-    <div class="marquee-track" id="marqueeTrack">
-
-      <div class="marquee-content">
-        <a class="marquee-item" data-target="proj-cornichon" data-tab="hobby" href="#work">
-          <span>PURE NONSENSE</span><span class="marquee-sep">✦</span>
-        </a>
-        <a class="marquee-item" data-target="proj-bayer" data-tab="career" href="#work">
-          <span>BRAND MOMENTS</span><span class="marquee-sep">✦</span>
-        </a>
-        <a class="marquee-item" data-target="proj-wedding" data-tab="hobby" href="#work">
-          <span>LOVE IN MOTION</span><span class="marquee-sep">✦</span>
-        </a>
-        <a class="marquee-item" data-target="proj-ugc" data-tab="career" href="#work">
-          <span>AUTHENTIC VOICES</span><span class="marquee-sep">✦</span>
-        </a>
-        <a class="marquee-item" data-target="proj-catan" data-tab="hobby" href="#work">
-          <span>CTRL+PLAY</span><span class="marquee-sep">✦</span>
-        </a>
-      </div>
-
-      <!-- Duplicate for seamless infinite loop -->
-      <div class="marquee-content" aria-hidden="true">
-        <a class="marquee-item" data-target="proj-cornichon" data-tab="hobby" href="#work">
-          <span>PURE NONSENSE</span><span class="marquee-sep">✦</span>
-        </a>
-        <a class="marquee-item" data-target="proj-bayer" data-tab="career" href="#work">
-          <span>BRAND MOMENTS</span><span class="marquee-sep">✦</span>
-        </a>
-        <a class="marquee-item" data-target="proj-wedding" data-tab="hobby" href="#work">
-          <span>LOVE IN MOTION</span><span class="marquee-sep">✦</span>
-        </a>
-        <a class="marquee-item" data-target="proj-ugc" data-tab="career" href="#work">
-          <span>AUTHENTIC VOICES</span><span class="marquee-sep">✦</span>
-        </a>
-        <a class="marquee-item" data-target="proj-catan" data-tab="hobby" href="#work">
-          <span>CTRL+PLAY</span><span class="marquee-sep">✦</span>
-        </a>
-      </div>
-
+      <!-- mobile / no-WebGL fallback -->
+      <div class="cards" id="cards" tabindex="0" aria-label="Selected work, swipe sideways"></div>
     </div>
   </section>
 
-  <!-- ===== CONTACT ===== -->
-  <section class="contact" id="contact">
-    <div class="contact-grain"></div>
-    <div class="contact-inner">
-      <div class="section-label light">Let's Work Together</div>
-      <h2 class="section-title light">Get In Touch</h2>
-      <p class="contact-sub">Have a project in mind? Let's bring it to life.</p>
-      <div class="contact-links">
-        <a href="mailto:sabres.prod@gmail.com" class="contact-item" id="contact-email">
-          <div class="contact-icon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <rect x="2" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M2 8l9 5 9-5" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-          </div>
-          <span>sabres.prod@gmail.com</span>
-        </a>
-        <a href="https://www.youtube.com/@SabresProduction" target="_blank" rel="noopener" class="contact-item" id="contact-yt">
-          <div class="contact-icon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <rect x="2" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M9 8.5l5 2.5-5 2.5V8.5z" fill="currentColor"/>
-            </svg>
-          </div>
-          <span>@SabresProduction</span>
-        </a>
-        <a href="https://www.linkedin.com/in/tzabar-atlan" target="_blank" rel="noopener" class="contact-item" id="contact-li">
-          <div class="contact-icon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <rect x="2" y="2" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="7.5" cy="8" r="1.2" fill="currentColor"/>
-              <path d="M7.5 10.5v5M10.5 10.5v5M10.5 13c0-1.5 4-1.5 4 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <span>LinkedIn</span>
-        </a>
+  <!-- WORK INDEX -->
+  <section class="band work" id="work">
+    <div class="work-head">
+      <h2 data-i18n="workTitle">Selected work</h2>
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button role="tab" aria-selected="true" data-filter="all" data-i18n="fAll">All</button>
+        <button role="tab" aria-selected="false" data-filter="career" data-i18n="fCareer">Client work</button>
+        <button role="tab" aria-selected="false" data-filter="outlet" data-i18n="fOutlet">Creative outlet</button>
       </div>
+    </div>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="band about" id="about">
+    <div class="about-mark"><img class="wm-en-img" src="assets/logo.png" alt="Sabres Production logo: a prickly pear cactus" width="512" height="512" loading="lazy"><img class="wm-he-img" src="assets/logo-he.png" alt="הלוגו של סברס פרודקשן: צבר" width="512" height="512" loading="lazy"></div>
+    <div class="about-copy">
+      <h2 data-i18n="aboutTitle">Prickly on the outside. Sweet on the inside.</h2>
+      <p data-i18n="about1">Sabres is the studio name of Tzabar Atlan, an editor and AI content creator. Like the cactus it's named after, the work has two sides: a sharp, fast, scroll-stopping edge, and a soft centre that makes people actually feel something.</p>
+      <p data-i18n="about2">I take a brief from a single sentence to a finished film: the idea, the AI-generated scenes the camera could never get, the edit, the sound and the subtitles. Corporate launches, world tours, science explainers and family milestones all get the same treatment. Their own idea, never a template.</p>
+      <ul class="services">
+        <li><strong data-i18n="s1t">Video editing</strong><span data-i18n="s1">From 15-second spots to full-length films, cut for pace and for the platform it lives on.</span></li>
+        <li><strong data-i18n="s2t">AI content creation</strong><span data-i18n="s2">Custom scenes, B-roll and whole worlds with Kling, Veo and the newest tools, made to look real or made to look impossible.</span></li>
+        <li><strong data-i18n="s3t">Storytelling</strong><span data-i18n="s3">The concept, the arc and the punchline, worked out before a single frame is made.</span></li>
+        <li><strong data-i18n="s4t">Dubbing</strong><span data-i18n="s4">Voice adaptation that keeps tone, timing and emotion intact across languages.</span></li>
+      </ul>
     </div>
   </section>
 
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-logo-wrap">
-        <img src="assets/logo_en.png" alt="Sabres Production" class="footer-logo-img" />
-        <span class="footer-logo-text">SABRES PRODUCTION</span>
-      </div>
-      <span class="footer-copy">&copy; 2025 All rights reserved.</span>
+  <!-- CONTACT -->
+  <section class="band contact" id="contact">
+    <h2 data-i18n="contactTitle">Got an idea? Let's make it real.</h2>
+    <p data-i18n="contactText">Tell me what you're making, who it's for and when you need it. I'll come back with a concept.</p>
+    <div class="contact-actions">
+      <a class="btn-wa" id="waLink" href="#" hidden><span data-i18n="waBtn">Message me on WhatsApp</span></a>
+      <a class="btn-mail" href="mailto:sabres.prod@gmail.com">sabres.prod@gmail.com</a>
     </div>
-  </footer>
+    <div class="socials">
+      <a href="https://www.youtube.com/@SabresProduction">YouTube</a>
+      <a href="https://www.linkedin.com/in/tzabar-atlan">LinkedIn</a>
+    </div>
+  </section>
+</main>
 
-  <script src="script.js"></script>
+<footer class="foot">
+  <span>© 2026 Sabres Production</span>
+  <span data-i18n="foot">Made in Israel, one cut at a time.</span>
+</footer>
+
+<!-- PROJECT VIEWER -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
+  <button class="v-close" id="vClose" aria-label="Close">×</button>
+  <div class="v-inner">
+    <div class="v-media" id="vMedia"></div>
+    <div class="v-text">
+      <p class="v-client" id="vClient"></p>
+      <h2 id="vTitle"></h2>
+      <p class="v-hook" id="vHook"></p>
+      <p class="v-desc" id="vDesc"></p>
+      <div class="v-tabs" id="vTabs"></div>
+      <p class="v-note" id="vNote" hidden></p>
+      <ul class="v-tags" id="vTags"></ul>
+    </div>
+  </div>
+</div>
+
+<a class="wa-float" id="waFloat" href="#" hidden aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<div class="cursor" id="cursor" aria-hidden="true" hidden>
+  <div class="c-pos" id="cDot"><svg class="c-dot" viewBox="0 0 26 26"><ellipse cx="12" cy="16" rx="7.5" ry="9" fill="#2fe23f"/><g fill="#170c4a" opacity=".55"><circle cx="9" cy="13" r=".9"/><circle cx="14.5" cy="12" r=".9"/><circle cx="11" cy="18" r=".9"/><circle cx="15.5" cy="19" r=".9"/></g><ellipse cx="19" cy="6.5" rx="3.6" ry="4.4" fill="#ff6f7d" transform="rotate(30 19 6.5)"/></svg></div>
+  <div class="c-pos" id="cRing"><div class="c-ring"><span>Play</span></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
