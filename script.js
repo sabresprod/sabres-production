@@ -215,7 +215,7 @@ function bookView(p, i, dir) {
   let stage = vMedia.querySelector('.bk-stage');
   if (!stage) {
     vMedia.innerHTML = `<div class="book"><div class="bk-stage"><img class="bk-img" src="${src}" alt=""></div>
-      <button type="button" class="bk bk-prev" aria-label="Previous page">\u203A</button><button type="button" class="bk bk-next" aria-label="Next page">\u2039</button>
+      <button type="button" class="bk bk-prev" dir="ltr" aria-label="Previous page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="bk bk-next" dir="ltr" aria-label="Next page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="bk-count" dir="ltr"></span></div>`;
     stage = vMedia.querySelector('.bk-stage');
     const go = d => { if (turning || !cur) return; const nn = cur.p.videos.length; const to = (cur.i + d + nn) % nn; cur.prev = cur.i; showVideo(cur.p, to, d); };
@@ -298,7 +298,7 @@ document.addEventListener('keydown', e => {
   if (viewer.hidden) return;
   if (e.key === 'Escape') closeViewer();
   if (cur && cur.p.videos[cur.i].img && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-    const btn = vMedia.querySelector((e.key === 'ArrowLeft') ? '.bk-next' : '.bk-prev');
+    const btn = vMedia.querySelector((e.key === 'ArrowRight') ? '.bk-next' : '.bk-prev');
     btn && btn.click();
   }
 });
