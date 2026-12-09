@@ -45,6 +45,16 @@ const PROJECTS = [
              'המיתוג החדש שדותן־לידג׳י יצרו עבור Dog Market, חנות חיות שעברה מייקאובר קיצוני.',
              'ספר שדותן־לידג׳י עיצבו עבור יחידת יפתח. הוא מלווה את היחידה בימי הלחימה מאז ה־7 באוקטובר, בתמונות ובסיפורים של הלוחמים עצמם. בניתי את הסרט מעיצובי הספר של הסטודיו, והוספתי את המעברים, הכתוביות, המוזיקה והאפקטים.'] },
     videos:[{ key:'ostia', shape:'p' }, { key:'dogmarket', shape:'p' }, { key:'yiftach', shape:'v' }] },
+  { id:'brigade', section:'career',
+    en:{ client:'Dotan-Lidgi creative agency', title:'A Pillar of Fire Before the Camp', hook:'Language editing for the 215th Artillery Brigade\u2019s commemorative book.',
+      desc:'A 111-page commemorative book telling the story of the IDF\u2019s 215th Artillery Brigade, from Israel\u2019s early wars to the battles of October 7. The book was designed by the Dotan-Lidgi studio. I did the language editing and proofreading of the entire text, every chapter, caption and testimony, so the soldiers\u2019 stories read clearly and carry the weight they deserve.',
+      tags:['Language editing','Proofreading','Hebrew','Book'], labels:['Cover','Spread 1','Spread 2'],
+      notes:Array(3).fill('Book design: Dotan-Lidgi studio. Language editing and proofreading: Tzabar Atlan.') },
+    he:{ client:'סוכנות הקריאייטיב דותן־לידג׳י', title:'עמוד האש לפני המחנה', hook:'עריכה לשונית והגהה לספר ההנצחה של חטיבת התותחנים 215.',
+      desc:'ספר הנצחה בן 111 עמודים שמספר את סיפורה של חטיבת התותחנים 215, ממלחמות ישראל הראשונות ועד הקרבות של 7 באוקטובר. את הספר עיצב סטודיו דותן־לידג׳י. אני ערכתי לשונית והגהתי את כל הטקסט, כל פרק, כל כיתוב וכל עדות, כדי שסיפורי הלוחמים ייקראו בבהירות ובכובד שמגיע להם.',
+      tags:['עריכה לשונית','הגהה','עברית','ספר'], labels:['הכריכה','כפולה 1','כפולה 2'],
+      notes:Array(3).fill('עיצוב הספר: סטודיו דותן־לידג׳י. עריכה לשונית והגהה: צבר אטלן.') },
+    videos:[{ key:'brigade-1', shape:'b', img:true }, { key:'brigade-2', shape:'b', img:true }, { key:'brigade-3', shape:'b', img:true }] },
   { id:'catan', section:'outlet',
     en:{ title:'CATAN: Ruin Years of Friendship in One Hour', hook:'An epic trailer for the board game that ends friendships.',
       desc:'As a devoted player I kept noticing the same thing: Catan turns best friends into sworn enemies. So I made a trailer that opens as a grand, cinematic saga of empires and harbours, then cuts straight to the table-flipping reality of game night. AI-made scenes, dubbing, and a punchline every player recognises.',
@@ -95,8 +105,9 @@ const UI = {
     s2t:'AI content creation', s2:'Custom scenes, B-roll and whole worlds with Kling, Veo and the newest tools, made to look real or made to look impossible.',
     s3t:'Storytelling', s3:'The concept, the arc and the punchline, worked out before a single frame is made.',
     s4t:'Dubbing', s4:'Voice adaptation that keeps tone, timing and emotion intact across languages.',
+    s5t:'Language editing', s5:'Hebrew language editing and proofreading for books, campaigns and scripts, so every word lands exactly right.',
     contactTitle:'Got an idea? Let’s make it real.', contactText:'Tell me what you’re making, who it’s for and when you need it. I’ll come back with a concept.',
-    foot:'Made in Israel, one cut at a time.', waBtn:'Message me on WhatsApp', videos:n => `${n} videos`, upNext:'Up next', playNow:'Play now', cancel:'Cancel',
+    foot:'Made in Israel, one cut at a time.', waBtn:'Message me on WhatsApp', videos:n => `${n} videos`, images:n => `${n} images`, upNext:'Up next', playNow:'Play now', cancel:'Cancel',
     youtube:'Watch on YouTube', play:'Play', close:'Close', langBtn:'עב', langLabel:'עברית',
     wa:'Hi Tzabar! I saw your work on the Sabres site and I’d love to talk about a project 🎬' },
   he:{ skipIntro:'דלגו על הפתיח', navWork:'עבודות', navAbout:'אודות', navCta:'בואו נתחיל פרויקט',
@@ -110,8 +121,9 @@ const UI = {
     s2t:'יצירת תוכן AI', s2:'סצנות, B-roll ועולמות שלמים עם Kling, Veo והכלים החדשים ביותר. שייראו אמיתיים, או שייראו בלתי אפשריים.',
     s3t:'סטוריטלינג', s3:'הקונספט, הקשת הסיפורית והפאנץ׳, עוד לפני שנוצר פריים אחד.',
     s4t:'דיבוב', s4:'התאמת קול ששומרת על הטון, התזמון והרגש בין שפות.',
+    s5t:'עריכה לשונית', s5:'עריכה לשונית והגהה בעברית לספרים, לקמפיינים ולתסריטים, כדי שכל מילה תהיה בדיוק במקום.',
     contactTitle:'יש לכם רעיון? בואו נהפוך אותו לסרט.', contactText:'כתבו לי בכמה מילים מה אתם רוצים ליצור, בשביל מי ועד מתי, ואחזור אליכם עם רעיון ראשון.', waBtn:'שלחו לי הודעה בוואטסאפ',
-    foot:'נוצר בישראל, חיתוך אחרי חיתוך.', videos:n => `${n} סרטונים`, upNext:'הבא בתור', playNow:'נגנו עכשיו', cancel:'ביטול',
+    foot:'נוצר בישראל, חיתוך אחרי חיתוך.', videos:n => `${n} סרטונים`, images:n => `${n} תמונות`, upNext:'הבא בתור', playNow:'נגנו עכשיו', cancel:'ביטול',
     youtube:'צפו ביוטיוב', play:'נגן', close:'סגירה', langBtn:'EN', langLabel:'English',
     wa:'היי צבר! ראיתי את העבודות שלך באתר של Sabres ואשמח לדבר על פרויקט 🎬' },
 };
@@ -124,6 +136,7 @@ const kindLabel = p => p.section === 'career' ? P(p, 'client') : (p.section === 
 const loopSrc = k => `${M}loops/${k}.mp4`;
 const posterSrc = k => `${M}posters/${k}.jpg`;
 const fullSrc = k => `${M}full/${k}.mp4`;
+const imgSrc = k => `${M}book/${k}.webp`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId = id => id === 'reel' ? REEL : PROJECTS.find(x => x.id === id);
 
@@ -182,7 +195,16 @@ function showNextUp(p, i) {
 function showVideo(p, i) {
   clearCountdown(); cur = { p, i };
   const v = p.videos[i];
-  if (v.key) {
+  if (v.img) {
+    const n = p.videos.length;
+    vMedia.innerHTML = `<div class="book"><img src="${imgSrc(v.key)}" alt="${esc(P(p, 'title'))}: ${esc(P(p, 'labels')[i])}">
+      <button type="button" class="bk bk-prev" aria-label="Previous">\u2039</button><button type="button" class="bk bk-next" aria-label="Next">\u203A</button>
+      <span class="bk-count" dir="ltr">${i + 1} / ${n}</span></div>`;
+    const go = d => showVideo(p, (i + d + n) % n);
+    vMedia.querySelector('.bk-prev').onclick = () => go(-1);
+    vMedia.querySelector('.bk-next').onclick = () => go(1);
+    vMedia.querySelector('img').onclick = () => go(1);
+  } else if (v.key) {
     vMedia.innerHTML = `<video class="${v.shape !== 'h' ? 'vert' : ''}" src="${fullSrc(v.key)}" poster="${posterSrc(v.key)}" controls autoplay playsinline></video>`;
     const el = vMedia.querySelector('video');
     el.addEventListener('error', () => { if (v.yt) ytFallback(v, p, i); }, { once:true });
@@ -231,7 +253,14 @@ function closeViewer() {
 }
 document.getElementById('vClose').addEventListener('click', closeViewer);
 viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !viewer.hidden) closeViewer(); });
+document.addEventListener('keydown', e => {
+  if (viewer.hidden) return;
+  if (e.key === 'Escape') closeViewer();
+  if (cur && cur.p.videos[cur.i].img && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    const n = cur.p.videos.length, d = (e.key === 'ArrowRight') !== (document.documentElement.dir === 'rtl') ? 1 : -1;
+    showVideo(cur.p, (cur.i + d + n) % n);
+  }
+});
 document.getElementById('reelBtn').addEventListener('click', () => openProject('reel'));
 const fromHash = () => { const id = location.hash.slice(1); if (PROJECTS.some(p => p.id === id)) openProject(id); };
 addEventListener('hashchange', fromHash);
@@ -242,12 +271,12 @@ function renderGrid() {
   grid.innerHTML = PROJECTS.map(p => {
     const k = p.videos.find(v => v.key).key;
     return `<li data-section="${p.section}"><a class="tile" href="#${p.id}" data-id="${p.id}">
-      <div class="tile-media"><img src="${posterSrc(k)}" alt="" loading="lazy"><video src="${loopSrc(k)}" muted loop playsinline preload="none"></video>
-      ${p.videos.length > 1 ? `<span class="tile-count">${esc(t('videos')(p.videos.length))}</span>` : ''}</div>
+      <div class="tile-media"><img src="${posterSrc(k)}" alt="" loading="lazy">${p.videos[0].img ? '' : `<video src="${loopSrc(k)}" muted loop playsinline preload="none"></video>`}
+      ${p.videos.length > 1 ? `<span class="tile-count">${esc(t(p.videos[0].img ? 'images' : 'videos')(p.videos.length))}</span>` : ''}</div>
       <h3>${esc(P(p, 'title'))}</h3><p>${esc(kindLabel(p))}. ${esc(P(p, 'hook'))}</p></a></li>`;
   }).join('');
   grid.querySelectorAll('.tile').forEach(tile => {
-    const v = tile.querySelector('video');
+    const v = tile.querySelector('video'); if (!v) return;
     const on = () => v.play().catch(() => {}), off = () => v.pause();
     tile.addEventListener('mouseenter', on); tile.addEventListener('focus', on);
     tile.addEventListener('mouseleave', off); tile.addEventListener('blur', off);
@@ -355,7 +384,7 @@ let screensOnAt = 0; // when the 3D screens switch on (0 = already on)
 
 /* ============ STAGE ============ */
 const SCREENS = [];
-PROJECTS.forEach(p => p.videos.forEach((v, i) => { if (v.key) SCREENS.push({ p, i, v }); }));
+PROJECTS.forEach(p => p.videos.forEach((v, i) => { if (v.key && (!v.img || i === 0)) SCREENS.push({ p, i, v }); }));
 const screenLabel = s => s.p.videos.length > 1 ? P(s.p, 'labels')[s.i] : kindLabel(s.p);
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -367,10 +396,10 @@ if (!useGL) {
   const cards = document.getElementById('cards');
   window.__renderStageText = () => {
     cards.innerHTML = SCREENS.map((s, n) => `<button class="card" type="button" data-n="${n}">
-      <video src="${loopSrc(s.v.key)}" poster="${posterSrc(s.v.key)}" muted loop playsinline ${n < 3 ? 'autoplay preload="metadata"' : 'preload="none"'}></video>
+      ${s.v.img ? `<img src="${posterSrc(s.v.key)}" alt="">` : `<video src="${loopSrc(s.v.key)}" poster="${posterSrc(s.v.key)}" muted loop playsinline ${n < 3 ? 'autoplay preload="metadata"' : 'preload="none"'}></video>`}
       <b>${esc(P(s.p, 'title'))}</b><span>${esc(screenLabel(s))}</span></button>`).join('');
     // play only the cards in view
-    const io = new IntersectionObserver(es => es.forEach(en => { const v = en.target.querySelector('video'); en.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { root: cards, threshold: .5 });
+    const io = new IntersectionObserver(es => es.forEach(en => { const v = en.target.querySelector('video'); if (!v) return; en.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { root: cards, threshold: .5 });
     cards.querySelectorAll('.card').forEach(c => io.observe(c));
   };
   window.__renderStageText();
@@ -388,7 +417,7 @@ if (!useGL) {
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(50, 1, 0.1, 100);
 
-  const SIZE = { h:[3.4, 1.91], v:[1.3, 2.31], p:[1.75, 2.19] };
+  const SIZE = { h:[3.4, 1.91], v:[1.3, 2.31], p:[1.75, 2.19], b:[2.9, 1.93] };
   const vert = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`;
   const frag = `uniform sampler2D map; uniform vec2 uSize; uniform float uHover; uniform float uFade; varying vec2 vUv;
     float rbox(vec2 p, vec2 b, float r){ vec2 q=abs(p)-b+r; return length(max(q,0.0))+min(max(q.x,q.y),0.0)-r; }
@@ -412,7 +441,7 @@ if (!useGL) {
     scene.add(mesh); meshes.push(mesh);
   });
   function wake(m) {
-    const u = m.userData; if (u.video) return;
+    const u = m.userData; if (u.video || u.s.v.img) return;
     const video = document.createElement('video');
     Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto' });
     video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
