@@ -9,6 +9,10 @@ function doPost(e) {
   const lock = LockService.getScriptLock(); lock.waitLock(5000);
   try {
     const v = JSON.parse(e.postData.contents);
+    // ignore anything that doesn't look like a real visit from the site
+    const started = Date.parse(v.start);
+    if (!/^[a-z0-9]{10,40}$/.test(String(v.sid)) || !(started > Date.now() - 2 * 864e5 && started < Date.now() + 864e5) ||
+        !(num(v.seconds) >= 0 && num(v.seconds) < 86400) || !['en', 'he'].includes(v.lang)) return ContentService.createTextOutput('skip');
     const ss = SpreadsheetApp.openById(SHEET_ID);
     let sh = ss.getSheetByName(SHEET);
     if (!sh) { sh = ss.insertSheet(SHEET); sh.appendRow(HEAD); sh.setFrozenRows(1); }
