@@ -27,8 +27,8 @@ const PROJECTS = [
       desc:'A short-form series that takes dense, scientific health topics and makes them easy to follow. Every episode gets its own AI-generated B-roll, matched to the topic and to the rhythm of the voiceover, inside a clean, minimal look that keeps the information front and centre.',
       tags:['Short-form','AI B-roll','Video editing','Kling 3.0'], labels:['Fibermaxxing','Urolithin A','Nasal breathing'] },
     he:{ client:'יוצר תוכן בריאות ולייפסטייל', title:'מדע שבא לצפות בו', hook:'בריאות המעי, שינה וביולוגיה של התא, פחות מדקה לכל נושא.',
-      desc:'סדרת סרטונים קצרים שלוקחת נושאי בריאות מדעיים ודחוסים והופכת אותם לקלים להבנה. כל פרק מקבל B־roll משלו שנוצר ב־AI, מותאם לנושא ולקצב הקריינות, בתוך מראה נקי ומינימלי שמשאיר את המידע במרכז.',
-      tags:['תוכן קצר','B־roll ב־AI','עריכת וידאו','Kling 3.0'], labels:['Fibermaxxing','Urolithin A','נשימה דרך האף'] },
+      desc:'סדרת סרטונים קצרים שלוקחת נושאי בריאות מדעיים ודחוסים והופכת אותם לקלים להבנה. כל פרק מקבל B-roll משלו שנוצר ב־AI, מותאם לנושא ולקצב הקריינות, בתוך מראה נקי ומינימלי שמשאיר את המידע במרכז.',
+      tags:['תוכן קצר','B-roll ב־AI','עריכת וידאו','Kling 3.0'], labels:['Fibermaxxing','Urolithin A','נשימה דרך האף'] },
     videos:[{ key:'health-fiber', shape:'v', yt:'xzPoXUn-elc' }, { key:'health-urolithin', shape:'v', yt:'b5q24chUBaM' },
             { key:'health-nasal', shape:'v', yt:'6dkvyPR4FhA' }] },
   { id:'dl', section:'career',
@@ -41,7 +41,7 @@ const PROJECTS = [
     he:{ client:'סוכנות הקריאייטיב דותן־לידג׳י', title:'עיצוב בתנועה', hook:'סרטי תצוגה למיתוגים שדותן־לידג׳י יצרו.',
       desc:'דותן־לידג׳י הוא סטודיו למיתוג ועיצוב, ובסרטים האלה המיתוג של הסטודיו הוא הכוכב. לקחתי את הזהויות והעיצובים שהסטודיו יצר עבור הלקוחות שלו והפכתי אותם לסרטי תצוגה קצרים, עם המעברים, התנועה, הכתוביות, המוזיקה והאפקטים שנותנים לעבודה לזרוח ברשתות.',
       tags:['תצוגת מיתוג','מושן','סושיאל','עריכת וידאו'], labels:['Ostia','Dog Market','ספר יחידת יפתח'],
-      notes:['הזהות המותגית שדותן־לידג׳י יצרו עבור Ostia, חברת health־science שמפתחת פתרונות לבריאות הפה.',
+      notes:['הזהות המותגית שדותן־לידג׳י יצרו עבור Ostia, חברת health-science שמפתחת פתרונות לבריאות הפה.',
              'המיתוג החדש שדותן־לידג׳י יצרו עבור Dog Market, חנות חיות שעברה מייקאובר קיצוני.',
              'ספר שדותן־לידג׳י עיצבו עבור יחידת יפתח. הוא מלווה את היחידה בימי הלחימה מאז ה־7 באוקטובר, בתמונות ובסיפורים של הלוחמים עצמם. בניתי את הסרט מעיצובי הספר של הסטודיו, והוספתי את המעברים, הכתוביות, המוזיקה והאפקטים.'] },
     videos:[{ key:'ostia', shape:'p' }, { key:'dogmarket', shape:'p' }, { key:'yiftach', shape:'v' }] },
@@ -107,7 +107,7 @@ const UI = {
     about1:'נעים מאוד, אני צבר. סברס פרודקשן הוא הסטודיו שלי, וכמו השם, לעבודה שלי יש קצה חד ומהיר שעוצר את הגלילה, ולב רך שגורם לאנשים להרגיש משהו באמת.',
     about2:'אני לוקח בריף ממשפט אחד ועד סרט גמור: הרעיון, סצנות ה־AI שמצלמה לא הייתה מצליחה לצלם, העריכה, הסאונד והכתוביות. השקות של חברות, סיבובי הופעות, הסברים מדעיים ואירועים משפחתיים מקבלים את אותו יחס: רעיון משלהם, אף פעם לא תבנית.',
     s1t:'עריכת וידאו', s1:'מספוטים של 15 שניות ועד סרטים באורך מלא, בקצב שמתאים לפלטפורמה שבה הם יחיו.',
-    s2t:'יצירת תוכן AI', s2:'סצנות, B־roll ועולמות שלמים עם Kling, Veo והכלים החדשים ביותר. שייראו אמיתיים, או שייראו בלתי אפשריים.',
+    s2t:'יצירת תוכן AI', s2:'סצנות, B-roll ועולמות שלמים עם Kling, Veo והכלים החדשים ביותר. שייראו אמיתיים, או שייראו בלתי אפשריים.',
     s3t:'סטוריטלינג', s3:'הקונספט, הקשת הסיפורית והפאנץ׳, עוד לפני שנוצר פריים אחד.',
     s4t:'דיבוב', s4:'התאמת קול ששומרת על הטון, התזמון והרגש בין שפות.',
     contactTitle:'יש לכם רעיון? בואו נהפוך אותו לסרט.', contactText:'כתבו לי בכמה מילים מה אתם רוצים ליצור, בשביל מי ועד מתי, ואחזור אליכם עם רעיון ראשון.', waBtn:'שלחו לי הודעה בוואטסאפ',
@@ -195,6 +195,9 @@ function showVideo(p, i) {
 }
 function ytFallback(v, p, i) {
   vMedia.innerHTML = `<div class="v-fallback"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.yt)}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="${esc(P(p, 'labels')[i])}"></iframe><a href="https://youtu.be/${esc(v.yt)}">${esc(t('youtube'))}</a></div>`;
+  const fr = vMedia.querySelector('iframe'), cu = document.getElementById('cursor');
+  fr.addEventListener('mouseenter', () => cu.classList.add('off'));
+  fr.addEventListener('mouseleave', () => cu.classList.remove('off'));
 }
 function fillViewer(p) {
   document.getElementById('vClient').textContent = kindLabel(p);
@@ -211,6 +214,7 @@ function openProject(id, i = 0, keepFocus) {
   if (!keepFocus && viewer.hidden) lastFocus = document.activeElement;
   fillViewer(p);
   viewer.hidden = false; viewer.classList.remove('open'); void viewer.offsetWidth; viewer.classList.add('open');
+  document.querySelectorAll('main, header, footer, .wa-float').forEach(el => el.inert = true);
   document.body.style.overflow = 'hidden';
   showVideo(p, i);
   if (id === 'reel') visit.reel = true; else if (!visit.projects.includes(id)) visit.projects.push(id);
@@ -220,6 +224,7 @@ function openProject(id, i = 0, keepFocus) {
 function closeViewer() {
   clearCountdown();
   viewer.hidden = true; viewer.classList.remove('open');
+  document.querySelectorAll('main, header, footer, .wa-float').forEach(el => el.inert = false);
   vMedia.innerHTML = ''; document.body.style.overflow = ''; cur = null;
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   lastFocus && lastFocus.focus();
@@ -257,7 +262,7 @@ document.querySelector('.filters').addEventListener('click', e => {
   grid.querySelectorAll('li').forEach(li => li.hidden = b.dataset.filter !== 'all' && li.dataset.section !== b.dataset.filter);
 });
 const nav = document.querySelector('.nav');
-const onScroll = () => nav.classList.toggle('scrolled', scrollY > document.getElementById('work').offsetTop - 90);
+const onScroll = () => nav.classList.toggle('scrolled', document.documentElement.classList.contains('no-gl') ? scrollY > 30 : scrollY > document.getElementById('work').offsetTop - 90);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 /* ============ LANGUAGE + WHATSAPP ============ */
@@ -271,7 +276,7 @@ function applyLang() {
   ['waFloat', 'waLink'].forEach(id => { const a = document.getElementById(id); a.hidden = !WHATSAPP_NUMBER; a.href = waHref(); a.target = '_blank'; a.rel = 'noopener'; });
   renderGrid();
   if (window.__renderStageText) window.__renderStageText();
-  if (cur) { const { p, i } = cur; fillViewer(p); document.querySelectorAll('#vTabs button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); const notes = P(p, 'notes'), note = document.getElementById('vNote'); note.hidden = !(notes && notes[i]); note.textContent = notes && notes[i] || ''; }
+  if (cur) { const { p, i } = cur; clearCountdown(); vMedia.querySelector('.next-up')?.remove(); fillViewer(p); document.querySelectorAll('#vTabs button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); const notes = P(p, 'notes'), note = document.getElementById('vNote'); note.hidden = !(notes && notes[i]); note.textContent = notes && notes[i] || ''; }
 }
 document.getElementById('lang').addEventListener('click', () => {
   LANG = LANG === 'he' ? 'en' : 'he';
@@ -355,7 +360,7 @@ const screenLabel = s => s.p.videos.length > 1 ? P(s.p, 'labels')[s.i] : kindLab
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canGL = (() => { try { const c = document.createElement('canvas'); return !!(window.THREE && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
-const useGL = canGL && !reduce && innerWidth > 760;
+const useGL = canGL && !reduce && innerWidth > 760 && innerWidth > innerHeight * 0.9;
 
 if (!useGL) {
   document.documentElement.classList.add('no-gl');
@@ -448,7 +453,7 @@ if (!useGL) {
   window.__renderStageText();
   const scrollToProg = (p, smooth) => {
     const top = stage.offsetTop + p * (stage.offsetHeight - innerHeight);
-    scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+    scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
   };
   const progFromX = x => {
     const r = track.getBoundingClientRect();
@@ -499,7 +504,7 @@ if (!useGL) {
   (function tick() {
     const tt = clock.getElapsedTime();
     const r = stage.getBoundingClientRect();
-    if (r.bottom < 0) { meshes.forEach(m => m.userData.video && !m.userData.video.paused && m.userData.video.pause()); requestAnimationFrame(tick); return; }
+    if (r.bottom < 0 || !viewer.hidden) { meshes.forEach(m => m.userData.video && !m.userData.video.paused && m.userData.video.pause()); requestAnimationFrame(tick); return; }
     const prog = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
     camZ += (7 + prog * span - camZ) * 0.08;
     camera.position.set(camera.position.x + (mouse.x * 0.9 - camera.position.x) * 0.05,

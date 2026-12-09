@@ -229,3 +229,7 @@ html[dir=rtl] .timeline{right:max(4vw,16px);left:calc(max(4vw,16px) + 70px)}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 .tile:focus-visible{outline:3px solid var(--cactus);outline-offset:6px;border-radius:20px}
+
+/* review fixes */
+.cursor.off .c-pos{opacity:0}
+@media (max-width:760px){.foot{padding-bottom:90px}.work{padding-bottom:110px}}
