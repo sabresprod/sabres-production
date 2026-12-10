@@ -88,11 +88,6 @@ const PROJECTS = [
       tags:['סרט משפחתי','אנימציית AI','סטוריטלינג','עריכת וידאו'], labels:['הסרט'] },
     videos:[{ key:'twins', shape:'h' }] },
 ];
-const REEL = { id:'reel', section:'reel',
-  en:{ client:'Sabres Production', title:'Showreel', hook:'The work, in under a minute.', desc:'A quick cut through client work and personal projects. Every project below has the full film.', tags:['Showreel'], labels:['Reel'] },
-  he:{ client:'Sabres Production', title:'שואוריל', hook:'העבודות, בפחות מדקה.', desc:'חיתוך מהיר בין עבודות ללקוחות ופרויקטים אישיים. לכל פרויקט באתר יש את הסרט המלא.', tags:['שואוריל'], labels:['שואוריל'] },
-  videos:[{ key:'reel', shape:'h' }] };
-
 const UI = {
   en:{ skipIntro:'Skip intro', navWork:'Work', navAbout:'About', navCta:'Start a project',
     lede:'Video editing and AI-made worlds for brands, artists and the people you love.',
@@ -138,7 +133,7 @@ const posterSrc = k => `${M}posters/${k}.jpg`;
 const fullSrc = k => `${M}full/${k}.mp4`;
 const imgSrc = k => `${M}book/${k}.webp`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const byId = id => id === 'reel' ? REEL : PROJECTS.find(x => x.id === id);
+const byId = id => PROJECTS.find(x => x.id === id);
 
 /* ============ ANALYTICS (one row per visit, written to a Google Sheet) ============ */
 const visit = { sid: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), start: new Date().toISOString(),
@@ -302,7 +297,6 @@ document.addEventListener('keydown', e => {
     btn && btn.click();
   }
 });
-document.getElementById('reelBtn').addEventListener('click', () => openProject('reel'));
 const fromHash = () => { const id = location.hash.slice(1); if (PROJECTS.some(p => p.id === id)) openProject(id); };
 addEventListener('hashchange', fromHash);
 

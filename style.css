@@ -120,12 +120,6 @@ html[lang=he] .wm-he{display:block}
 html[lang=he] .wm-en-img{display:none}
 html[lang=he] .wm-he-img{display:block}
 
-/* REEL BUTTON */
-.reel-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;margin-top:22px;font:700 16px var(--text);color:var(--ink);background:rgba(23,12,74,.55);border:2px solid var(--ink);border-radius:99px;padding:8px 20px 8px 8px;min-height:48px;cursor:pointer;backdrop-filter:blur(6px);transition:background .25s,color .25s}
-html[dir=rtl] .reel-btn{padding:8px 8px 8px 20px}
-.reel-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--fruit);color:var(--night);font-size:13px}
-.reel-btn:hover{background:var(--ink);color:var(--night)}
-
 /* TIMELINE — an edit-suite scrubber */
 .timeline{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:14px;display:flex;align-items:center;gap:14px;z-index:3}
 .timeline[hidden]{display:none}
